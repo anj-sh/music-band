@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Гурт «Грим та Грім» — справжній український рок, який гуркоче в серці." />
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Гурт «Грим та Грім» — Живий Рок" />
+  <meta property="og:description" content="Справжній український рок, який гуркоче в серці. Концерти, квитки, знайомство з гуртом." />
+  <meta property="og:url" content="https://grym-ta-grim.ua/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1200&q=80&auto=format" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:site_name" content="Грим та Грім" />
+  
+  <title>Гурт «Грим та Грім»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" sizes="16x16" href="./images/favicon.ico" />
+  <link rel="apple-touch-icon" href="./images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="./script.js"></script>
+</head>
+<body>
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">G<span>&</span>G</a>
+  <ul class="nav-links">
+    <li><a href="#about" onclick="smoothNav(event,'#about')">Про гурт</a></li>
+    <li><a href="#concerts" onclick="smoothNav(event,'#concerts')">Концерти</a></li>
+    <li><a href="#members" onclick="smoothNav(event,'#members')">Галерея</a></li>
+    <li><a href="#contact" onclick="smoothNav(event,'#contact')">Контакти</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">Про гурт</a>
+  <a href="#concerts" onclick="closeMobile()">Концерти</a>
+  <a href="#members" onclick="closeMobile()">Галерея</a>
+  <a href="#contact" onclick="closeMobile()">Контакти</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content fade-up">
+    <h1>Гурт<br>«Грим та Грім»</h1>
+    <p class="tagline">Справжній український рок, який гуркоче в серці.</p>
+    <p>«Грим та Грім» — це поєднання <strong>потужних</strong> гітарних рифів, чесних текстів і вибухової енергії сцени. Ми граємо для тих, хто цінує живий звук, свободу та силу музики.</p>
+    <p><a href="#concerts">Наші концерти</a> — це завжди контакт з залом, драйв і емоції. Приєднуйся до нас на найближчих виступах і відчуй цей саунд наживо!</p>
+    <button class="btn-primary" onclick="openTicketPopup(null)">Замовити квиток</button>
+  </div>
+</section>
+
+<!-- CONCERTS -->
+<section id="concerts">
+  <h2 class="section-title fade-up">Найближчі концерти</h2>
+  <div class="concerts-table-wrap fade-up">
+    <table>
+      <thead>
+        <tr>
+          <th>Місто / Заклад</th>
+          <th>К-сть місць</th>
+          <th>Дата і час</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="concertsTbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section id="members">
+  <h2 class="section-title fade-up">Учасники гурту</h2>
+  <div class="members-grid">
+    <div class="member-card fade-up" onclick="openMemberPopup(0)">
+      <img src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Максим — гітара" loading="lazy" />
+      <div class="member-overlay">
+        <div class="member-name">Максим</div>
+        <div class="member-role">гітара</div>
+      </div>
+    </div>
+    <div class="member-card fade-up" onclick="openMemberPopup(1)">
+      <img src="https://images.unsplash.com/photo-1615748561835-cff146a0b3a2?q=80&w=986&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Олена — вокал" loading="lazy" />
+      <div class="member-overlay">
+        <div class="member-name">Олена</div>
+        <div class="member-role">вокал</div>
+      </div>
+    </div>
+    <div class="member-card fade-up" onclick="openMemberPopup(2)">
+      <img src="https://images.unsplash.com/photo-1606695831875-6a4b34b8939c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Тарас — барабани" loading="lazy" />
+      <div class="member-overlay">
+        <div class="member-name">Тарас</div>
+        <div class="member-role">барабани</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="about">
+  <div class="div-about">
+    <h2 class="section-title fade-up">Наша історія</h2>
+    <div class="history-grid">
+      <div class="history-text fade-up">
+        <p>«Грим та Грім» народився з бажання створювати музику, яка відчувається серцем. Ми почали свій шлях у маленькій студії в центрі Києва, де кожен акорд, кожне слово було наповнене емоціями та переживаннями. Це було місце, де народжувались наші перші пісні, де ми вчились грати разом як єдиний організм.</p>
+        <p>За роки нашої діяльності ми виступили на десятках сцен, від невеликих клубів до великих фестивалів. Наша музика — це поєднання традиційного року з сучасними елементами, що робить її унікальною та впізнаваною. Ми не боїмось експериментувати зі звуком, додаючи електронні елементи або народні інструменти.</p>
+        <p>Кожен наш виступ — це справжня подія, де ми ділимось своєю енергією та глядачами та створюємо неповторну атмосферу. Ми віримо, що музика має силу об'єднувати людей, створювати спільноту та надихати на зміни.</p>
+        <p>Наш колектив складається з досвідчених музикантів, кожен з яких привносить свій унікальний стиль та бачення. Максим створює неймовірні гітарні рифи, Олена зачаровує своїм вокалом, а Тарас тримає ритм, який змушує серця битися в унісон з музикою.</p>
+      </div>
+      <div class="history-img fade-up">
+        <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&q=70&auto=format" alt="Гурт на сцені" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-header fade-up">
+    <h2 class="section-title">Зв'яжись з нами</h2>
+    <p>Хочеш замовити виступ або маєш питання? Пиши!</p>
+  </div>
+  <div class="contact-grid">
+    <form id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="fname">Ім'я</label>
+        <input type="text" id="fname" name="name" placeholder="Твоє ім'я" />
+        <div class="field-error" id="err-name">Будь ласка, введіть ваше ім'я</div>
+      </div>
+      <div class="form-group">
+        <label for="femail">Email</label>
+        <input type="email" id="femail" name="email" placeholder="email@example.com" />
+        <div class="field-error" id="err-email">Будь ласка, введіть коректний email</div>
+      </div>
+      <div class="form-group">
+        <label for="fmsg">Повідомлення</label>
+        <textarea id="fmsg" name="message" rows="5" placeholder="Розкажи про свої ідеї..."></textarea>
+        <div class="field-error" id="err-msg">Будь ласка, введіть повідомлення</div>
+      </div>
+      <button type="submit" class="btn-primary" style="margin-top:0">Відправити</button>
+    </form>
+
+    <div class="map-box fade-up">
+      <h3>Наше місцезнаходження</h3>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2540.362!2d30.523!3d50.450!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4ce56b9c7a515%3A0x5ca8eda9a5a4b36c!2sKyiv%2C%20Ukraine!5e0!3m2!1suk!2sua!4v1700000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Карта Київ"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div>© 2025 «Грим та Грім». Всі права захищені.</div>
+    <div class="footer-div">booking@lotoplay.ua &nbsp;·&nbsp; +38 (099) 123-45-67</div>
+  </div>
+  <div class="footer-links">
+    <a href="#" onclick="openSocialPopup('Instagram')">Instagram</a>
+    <a href="#" onclick="openSocialPopup('YouTube')">YouTube</a>
+    <a href="#" onclick="openSocialPopup('Facebook')">Facebook</a>
+  </div>
+</footer>
+
+<!-- POPUPS -->
+
+<!-- Ticket Popup -->
+<div class="popup-overlay" id="ticketPopup" role="dialog" aria-modal="true" aria-label="Замовлення квитка">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup('ticketPopup')" aria-label="Закрити">×</button>
+    <h2>Замовити квиток</h2>
+    <p>Обери концерт і ми зв'яжемось з тобою для підтвердження.</p>
+    <div class="concert-info" id="ticketConcertInfo"></div>
+    <form id="ticketForm" novalidate>
+      <div class="form-group">
+        <label for="tname">Ім'я</label>
+        <input type="text" id="tname" name="tname" placeholder="Твоє ім'я" />
+        <div class="field-error" id="terr-name">Будь ласка, введіть ваше ім'я</div>
+      </div>
+      <div class="form-group">
+        <label for="temail">Email</label>
+        <input type="email" id="temail" name="temail" placeholder="email@example.com" />
+        <div class="field-error" id="terr-email">Будь ласка, введіть коректний email</div>
+      </div>
+      <div class="form-group">
+        <label for="tphone">Телефон</label>
+        <input type="tel" id="tphone" name="tphone" placeholder="+38 (0XX) XXX-XX-XX" />
+        <div class="field-error" id="terr-phone">Будь ласка, введіть номер телефону</div>
+      </div>
+      <button type="submit" class="btn-accent" style="width:100%;padding:.8rem;">Підтвердити замовлення</button>
+    </form>
+  </div>
+</div>
+
+<!-- Member Popup -->
+<div class="popup-overlay" id="memberPopup" role="dialog" aria-modal="true">
+  <div class="popup-box popup-box--center">
+    <button class="popup-close" onclick="closePopup('memberPopup')" aria-label="Закрити">×</button>
+    <img id="memberPopupImg" src="" alt="" class="member-popup-img" />
+    <h2 id="memberPopupName" class="member-popup-name"></h2>
+    <p id="memberPopupRole" class="member-popup-role"></p>
+    <p id="memberPopupBio" class="member-popup-bio"></p>
+  </div>
+</div>
+
+<!-- Social Popup -->
+<div class="popup-overlay" id="socialPopup" role="dialog" aria-modal="true">
+  <div class="popup-box popup-box--center">
+    <button class="popup-close" onclick="closePopup('socialPopup')" aria-label="Закрити">×</button>
+    <div class="social-popup-icon">🎸</div>
+    <h2 id="socialPopupTitle" class="social-popup-title"></h2>
+    <p class="social-popup-desc">Слідкуй за нами, щоб не пропустити новини та анонси виступів!</p>
+    <button class="btn-accent btn--full" onclick="closePopup('socialPopup')">Зрозуміло!</button>
+  </div>
+</div>
+
+<!-- Success Popup -->
+<div class="popup-overlay" id="successPopup" role="dialog" aria-modal="true">
+  <div class="popup-box popup-success">
+    <button class="popup-close" onclick="closePopup('successPopup')" aria-label="Закрити">×</button>
+    <div class="icon">🎉</div>
+    <h2>Дякуємо!</h2>
+    <p id="successMsg" class="success-msg"></p>
+    <button class="btn-primary btn--no-margin-top" onclick="closePopup('successPopup')">Закрити</button>
+  </div>
+</div>
+
+</body>
+</html>
